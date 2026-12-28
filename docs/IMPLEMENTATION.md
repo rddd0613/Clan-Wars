@@ -56,6 +56,10 @@ Colors and type sizes are defined in `app/globals.css`. Desktop starts at 1024px
 | `type-label` | Spline Sans Mono 400 | 11px | 11px | Labels and navigation |
 | `type-tag` | Spline Sans Mono 500 | 8px | 8px | "Your clan" tag |
 
+## Splash and link preview
+
+The splash plays once per browser session. A tap skips it, and it is off for visitors who prefer reduced motion. The image shown when the link is shared is `app/opengraph-image.png`.
+
 ## Checks
 
 Run `npm run typecheck`, `npm run lint` and `npm run build` before each deploy.

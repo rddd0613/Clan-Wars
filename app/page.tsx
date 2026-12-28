@@ -1,4 +1,5 @@
 import { Arena } from "@/components/Arena";
+import { Splash } from "@/components/Splash";
 import { getArenaState, getDevice } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
@@ -9,5 +10,10 @@ export default async function Page() {
     return null;
   });
 
-  return <Arena initialState={state} />;
+  return (
+    <>
+      <Splash />
+      <Arena initialState={state} />
+    </>
+  );
 }
