@@ -12,7 +12,7 @@ export function PixelName() {
   return (
     <svg
       viewBox={`0 0 ${nameRows[0].length} ${nameRows.length}`}
-      className="h-4 w-auto shrink-0 fill-snow lg:h-[19.5px]"
+      className="h-[13px] w-auto shrink-0 fill-snow lg:h-4"
       role="img"
       aria-label="Clan Wars"
     >
