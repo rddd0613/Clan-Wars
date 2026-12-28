@@ -83,7 +83,7 @@ export function ClanCards({ standings, marked, myClan, ended, started, onPick }:
 export function ClanRows({ title, standings, marked, myClan, started }: Omit<CardsProps, "onPick" | "ended"> & { title: string }) {
   return (
     <section className="lg:hidden">
-      <h2 className="type-section mb-1.5 [font-stretch:75%]">{title}</h2>
+      <h2 className="type-section mb-1.5">{title}</h2>
       <ol className="flex flex-col gap-1">
         {standings.map((clan) => {
           const isMarked = marked.includes(clan.id);

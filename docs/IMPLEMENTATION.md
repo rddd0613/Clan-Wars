@@ -45,7 +45,7 @@ Supabase Realtime sends each new claim to every open page. Pages also reload the
 
 ## Design system
 
-Colors and type sizes are defined in `app/globals.css`. Desktop starts at 1024px.
+Colors and type sizes are defined in `app/globals.css`. Digits come from Mona Sans, the sister font, because the Hubot zero has a slash through it. Desktop starts at 1024px.
 
 | Style | Font | Desktop | Mobile | Used for |
 | --- | --- | --- | --- | --- |
@@ -53,10 +53,10 @@ Colors and type sizes are defined in `app/globals.css`. Desktop starts at 1024px
 | `type-title` | Hubot Sans 800 | 24px | 20px | Map title |
 | `type-section` | Hubot Sans 800 | 18px | 18px | Logo and section titles |
 | `type-name` | Hubot Sans 800 | 14px | 13px | Clan names and messages |
-| `type-body` | Commissioner 400 | 13px | 13px | Sentences |
-| `type-value` | Spline Sans Mono 700 | 12px | 12px | Numbers, countdown and buttons |
-| `type-label` | Spline Sans Mono 400 | 11px | 11px | Labels and navigation |
-| `type-tag` | Spline Sans Mono 500 | 8px | 8px | "Your clan" tag |
+| `type-body` | Hubot Sans 500 | 13px | 13px | Sentences |
+| `type-value` | Hubot Sans 700 | 12px | 12px | Numbers, countdown and buttons |
+| `type-label` | Hubot Sans 600 | 11px | 11px | Labels and navigation |
+| `type-tag` | Hubot Sans 500 | 8px | 8px | "Your clan" tag |
 
 ## Splash and link preview
 

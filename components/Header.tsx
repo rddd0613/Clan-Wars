@@ -23,9 +23,17 @@ function Countdown({ state, clockOffset }: { state: ArenaState; clockOffset: num
     return () => clearInterval(timer);
   }, [status, endsAt, clockOffset]);
 
-  if (status === "ended") return <span className="text-locked">00:00:00</span>;
-  if (status === "waiting") return <>{formatTime(DAY)}</>;
-  return <>{time}</>;
+  const shown = status === "active" ? time : formatTime(status === "waiting" ? DAY : 0);
+
+  return (
+    <span role="timer" aria-label={shown} className={status === "ended" ? "text-locked" : ""}>
+      {[...shown].map((mark, position) => (
+        <span key={position} className={`inline-block text-center ${mark === ":" ? "w-[0.4em]" : "w-[0.72em]"}`}>
+          {mark}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 type Props = {

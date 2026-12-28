@@ -1,9 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-hubot), "Arial Black", sans-serif;
-  --font-sans: var(--font-commissioner), system-ui, sans-serif;
-  --font-mono: var(--font-spline), ui-monospace, monospace;
+  --font-sans: var(--font-digits), var(--font-hubot), system-ui, sans-serif;
 
   --color-ink: #0b0d13;
   --color-pit: #080a0f;
@@ -58,7 +56,6 @@
 }
 
 @utility display {
-  font-family: var(--font-display);
   font-weight: 800;
   text-transform: uppercase;
   word-spacing: 0.06em;
@@ -93,36 +90,36 @@
 }
 
 @utility type-body {
-  font-family: var(--font-sans);
   font-size: var(--size-body);
   line-height: 1.4;
+  font-weight: 500;
 }
 
 @utility type-label {
-  font-family: var(--font-mono);
   font-size: var(--size-label);
   line-height: 1.35;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  word-spacing: 0.12em;
 }
 
 @utility type-tag {
-  font-family: var(--font-mono);
   font-size: var(--size-tag);
   font-weight: 500;
   line-height: 1.35;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  word-spacing: 0.12em;
 }
 
 @utility type-value {
-  font-family: var(--font-mono);
   font-size: var(--size-value);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
   line-height: 1.35;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
+  word-spacing: 0.12em;
 }
 
 .splash {

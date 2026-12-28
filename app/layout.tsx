@@ -10,16 +10,15 @@ const hubot = localFont({
   declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
-const commissioner = localFont({
-  src: "../node_modules/@fontsource-variable/commissioner/files/commissioner-latin-wght-normal.woff2",
-  variable: "--font-commissioner",
-  weight: "100 900",
-});
-
-const spline = localFont({
-  src: "../node_modules/@fontsource-variable/spline-sans-mono/files/spline-sans-mono-latin-wght-normal.woff2",
-  variable: "--font-spline",
-  weight: "300 700",
+const digits = localFont({
+  src: "../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-standard-normal.woff2",
+  variable: "--font-digits",
+  weight: "200 900",
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-stretch", value: "75% 125%" },
+    { prop: "unicode-range", value: "U+0030-0039" },
+  ],
 });
 
 const title = "Clan Wars";
@@ -44,7 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${hubot.variable} ${commissioner.variable} ${spline.variable}`}
+      className={`${hubot.variable} ${digits.variable}`}
       suppressHydrationWarning
     >
       <body>
