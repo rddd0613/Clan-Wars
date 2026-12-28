@@ -1,0 +1,80 @@
+# Clan Wars: implementation notes
+
+## Setup
+
+1. Create a Supabase project. Open the SQL Editor and run `supabase/migrations/20261228000000_clan_wars.sql` once.
+2. Copy `.env.example` to `.env.local` and fill it in:
+   - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: from the project's API settings. These are public.
+   - `SUPABASE_SECRET_KEY`: from the same page. Server only. Never give it a `NEXT_PUBLIC_` name.
+   - `DEVICE_COOKIE_SECRET`: a random string of at least 32 characters. Do not change it during a competition, because every device would be able to vote again.
+3. Run `npm install`, then `npm run dev`, and open http://localhost:3000.
+
+To deploy, import the project into Vercel (or any host that runs Next.js), add the same four variables, and deploy. Use HTTPS: the device cookie is not stored over plain HTTP in production. The public variables are built into the pages, so redeploy after changing them.
+
+## Database
+
+| Table | Purpose | Main constraints |
+| --- | --- | --- |
+| `competition` | Map size, start time, end time | One row only. The end is exactly 24 hours after the start. The times cannot change once set. |
+| `clans` | Name, color and order of the six clans | Unique name and color. Positions 1 to 6 only. Clans cannot be added, edited or removed. |
+| `participants` | Hash of each anonymous device ID that voted | Unique hash |
+| `territories` | One row per claimed square | The square is the primary key. The participant is unique. Rows cannot be edited or deleted. |
+
+Everyone can read the competition, clans and territories. Nobody can read participants through the API. No API role, including the secret key, can write to a table directly. Votes go through `claim_territory`, which only the server can call.
+
+## How a vote works
+
+1. The first page load sets a random ID in a signed, HttpOnly cookie that lasts 400 days. Page scripts cannot read it, and an edited cookie is rejected.
+2. The browser sends the clan and square to `/api/vote`. The server reads the ID from the cookie and passes its hash to `claim_territory`.
+3. The function locks the competition row, so votes are handled one at a time. It checks the time, the device and the square, then saves the claim.
+4. If this is the first claim, the start and end times are saved in the same transaction.
+
+If two people choose the same square, one gets it. The other is told it was taken and keeps their vote.
+
+## Time and status
+
+Status is calculated from the database clock on every request: `waiting` with no start time, `active` before the end time, `ended` after it. No scheduled job is needed, and votes are refused after the end time even if nobody has the site open.
+
+Browsers receive the server time and count down from it, so a wrong clock on a visitor's device has no effect.
+
+## Live updates
+
+Supabase Realtime sends each new claim to every open page. Pages also reload the full state when they connect, when the tab becomes visible, and when the network returns. A visible page checks every 15 seconds while disconnected and every 60 seconds otherwise, so a dropped connection repairs itself.
+
+## Design system
+
+Colors and type sizes are defined in `app/globals.css`. Desktop starts at 1024px.
+
+| Style | Font | Desktop | Mobile | Used for |
+| --- | --- | --- | --- | --- |
+| `type-hero` | Hubot Sans 800 | 40px | 28px | Winning clan |
+| `type-title` | Hubot Sans 800 | 24px | 20px | Map title |
+| `type-section` | Hubot Sans 800 | 18px | 18px | Logo and section titles |
+| `type-name` | Hubot Sans 800 | 14px | 13px | Clan names and messages |
+| `type-body` | Commissioner 400 | 13px | 13px | Sentences |
+| `type-value` | Spline Sans Mono 700 | 12px | 12px | Numbers, countdown and buttons |
+| `type-label` | Spline Sans Mono 400 | 11px | 11px | Labels and navigation |
+| `type-tag` | Spline Sans Mono 500 | 8px | 8px | "Your clan" tag |
+
+## Checks
+
+Run `npm run typecheck`, `npm run lint` and `npm run build` before each deploy.
+
+## Limits of voting without login
+
+The one-vote rule applies to a browser, not a person. Someone can vote again by using another browser or device, clearing their cookies, or using private browsing. A script that requests a new cookie each time could also claim many squares quickly. Preventing this fully needs verified accounts. A CAPTCHA or a limit per network would make it harder, but neither is included.
+
+## Competition rules worth knowing
+
+- The map has 400 squares, so at most 400 devices can vote. If it fills early, the countdown continues and the results open when it ends.
+- Votes, claimed squares and players are always the same number, because each vote claims one square.
+- Clans tied for first place are joint champions.
+
+## Starting over after a test
+
+This permanently deletes every vote. Run it in the Supabase SQL Editor:
+
+```sql
+truncate public.territories, public.participants, public.competition;
+insert into public.competition default values;
+```

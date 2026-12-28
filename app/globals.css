@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-hubot), "Arial Black", sans-serif;
+  --font-sans: var(--font-commissioner), system-ui, sans-serif;
+  --font-mono: var(--font-spline), ui-monospace, monospace;
+
+  --color-ink: #0b0d13;
+  --color-pit: #080a0f;
+  --color-panel: #12151e;
+  --color-card: #181c28;
+  --color-raised: #222736;
+  --color-line: #262b3b;
+  --color-snow: #f4f5fa;
+  --color-fog: #979db0;
+  --color-live: #22c55e;
+  --color-locked: #f59e0b;
+}
+
+@layer base {
+  body {
+    @apply bg-ink font-sans text-snow antialiased;
+  }
+
+  button {
+    text-transform: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-snow);
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  :root {
+    --size-hero: 28px;
+    --size-title: 20px;
+    --size-section: 18px;
+    --size-name: 13px;
+    --size-body: 13px;
+    --size-value: 12px;
+    --size-label: 11px;
+    --size-tag: 8px;
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --size-hero: 40px;
+      --size-title: 24px;
+      --size-name: 14px;
+    }
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  word-spacing: 0.06em;
+}
+
+@utility type-hero {
+  @apply display;
+  font-size: var(--size-hero);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+@utility type-title {
+  @apply display;
+  font-size: var(--size-title);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+@utility type-section {
+  @apply display;
+  font-size: var(--size-section);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+@utility type-name {
+  @apply display;
+  font-size: var(--size-name);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: var(--size-body);
+  line-height: 1.4;
+}
+
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: var(--size-label);
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@utility type-tag {
+  font-family: var(--font-mono);
+  font-size: var(--size-tag);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility type-value {
+  font-family: var(--font-mono);
+  font-size: var(--size-value);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
