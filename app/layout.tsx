@@ -10,17 +10,6 @@ const hubot = localFont({
   declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
-const digits = localFont({
-  src: "../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-standard-normal.woff2",
-  variable: "--font-digits",
-  weight: "200 900",
-  adjustFontFallback: false,
-  declarations: [
-    { prop: "font-stretch", value: "75% 125%" },
-    { prop: "unicode-range", value: "U+0030-0039" },
-  ],
-});
-
 const title = "Clan Wars";
 const description = "Pick a clan. Claim a square.";
 
@@ -43,7 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${hubot.variable} ${digits.variable}`}
+      className={hubot.variable}
       suppressHydrationWarning
     >
       <body>

@@ -45,7 +45,7 @@ Supabase Realtime sends each new claim to every open page. Pages also reload the
 
 ## Design system
 
-Colors and type sizes are defined in `app/globals.css`. Digits come from Mona Sans, the sister font, because the Hubot zero has a slash through it. Desktop starts at 1024px.
+Colors and type sizes are defined in `app/globals.css`. Desktop starts at 1024px.
 
 | Style | Font | Desktop | Mobile | Used for |
 | --- | --- | --- | --- | --- |

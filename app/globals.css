@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-digits), var(--font-hubot), system-ui, sans-serif;
+  --font-sans: var(--font-hubot), system-ui, sans-serif;
 
   --color-ink: #0b0d13;
   --color-pit: #080a0f;
