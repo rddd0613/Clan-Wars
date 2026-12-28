@@ -19,23 +19,23 @@ type Props = {
 const failures: Partial<Record<Notice, { title: string; text: string }>> = {
   square_taken: {
     title: "That square was just taken",
-    text: "Another player got there first. Your vote is still unused, so pick a different square.",
+    text: "Pick another one.",
   },
   invalid: {
     title: "That claim was not accepted",
-    text: "Pick a clan and an open square, then try again.",
+    text: "Try again.",
   },
   no_device: {
     title: "Cookies are blocked",
-    text: "Allow cookies for this site and reload the page. They are used only to count one vote per device.",
+    text: "Allow cookies, then reload.",
   },
   not_human: {
     title: "The human check did not pass",
-    text: "Your vote is still unused. Try again, or turn off any blocker for this site.",
+    text: "Your vote is unused. Try again.",
   },
   unavailable: {
     title: "Your claim did not go through",
-    text: "The arena could not be reached. Check your connection and try again.",
+    text: "Check your connection and try again.",
   },
 };
 
@@ -45,7 +45,7 @@ function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
   if (notice === "results_locked") {
     return {
       title: "Results are still locked",
-      text: "They open for everyone when the countdown ends.",
+      text: "They open when time runs out.",
     };
   }
 
@@ -55,69 +55,66 @@ function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
     if (notice === "started") {
       return {
         title: `First blood · ${myClan?.name} holds ${sector}`,
-        text: "Your vote started the competition. The 24-hour countdown is running for everyone.",
+        text: "You started the 24-hour countdown.",
       };
     }
     if (notice === "claimed") {
       return {
         title: `Territory claimed · ${myClan?.name} holds ${sector}`,
-        text: "Your square is locked in for good. Watch the map to see how your clan does.",
+        text: "Your square is locked in.",
       };
     }
     return {
       title: `You already voted · ${myClan?.name}`,
-      text: `Your square is ${sector}, outlined in white. Each device can claim one square.`,
+      text: `Your square is ${sector}.`,
     };
   }
 
   if (Object.keys(owners).length === gridSize ** 2) {
     return {
       title: "Every square is claimed",
-      text: "No votes are left. The final results open when the countdown ends.",
+      text: "Results open when time runs out.",
     };
   }
 
   if (sending === "checking") {
-    if (needsTap) return { title: "One quick check", text: "Tick the box below to lock in your claim." };
-    return { title: "Checking you are human", text: "This takes a moment." };
+    if (needsTap) return { title: "One quick check", text: "Tick the box below." };
+    return { title: "Checking you are human", text: "One moment." };
   }
 
-  if (sending) return { title: "Locking in your claim", text: "Hold on a moment." };
+  if (sending) return { title: "Locking in your claim", text: "One moment." };
 
   if (notice && failures[notice]) return failures[notice];
 
   if (square !== null && clan) {
     return {
       title: `Claim ${formatSector(square, gridSize)} for ${clan.name}?`,
-      text: "You get one vote. It cannot be changed afterwards.",
+      text: "One vote only. No changes.",
     };
   }
 
   if (square !== null) {
     return {
       title: `${formatSector(square, gridSize)} marked · Now pick a clan`,
-      text: "Choose the clan this square will belong to.",
+      text: "Choose from the six clans.",
     };
   }
 
   if (clan) {
     return {
       title: `Ready to deploy · ${clan.name} selected`,
-      text:
-        status === "waiting"
-          ? "Claim any square to start the war. The first vote starts the 24-hour countdown."
-          : "Click any dark unclaimed square on the grid to lock in your territory claim.",
+      text: "Now choose an empty square.",
     };
   }
 
   return status === "waiting"
     ? {
         title: "Waiting for the first vote",
-        text: "Pick a clan and claim a square to start the 24 hours.",
+        text: "Your vote starts the 24 hours.",
       }
     : {
         title: "Pick your clan",
-        text: "Select a clan, then choose any empty square.",
+        text: "Then choose a square.",
       };
 }
 
@@ -140,7 +137,7 @@ export function StatusPanel(props: Props) {
       <Panel>
         <LockIcon />
         <p className="type-body flex-1 text-fog">
-          Competition has concluded. Territory claiming is permanently disabled.
+          Voting is closed.
         </p>
         <span className="type-label text-fog">Final</span>
       </Panel>
