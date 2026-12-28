@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { memo, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { formatSector, type ArenaState } from "@/lib/competition";
 
 type SquareProps = {
@@ -53,7 +53,6 @@ type Props = {
   highlighted: string[] | null;
   frameColor?: string;
   onSelect: (square: number) => void;
-  onHover: (square: number | null) => void;
 };
 
 export function TerritoryMap({
@@ -64,7 +63,6 @@ export function TerritoryMap({
   highlighted,
   frameColor = "#5b637c",
   onSelect,
-  onHover,
 }: Props) {
   const { gridSize, owners, clans, mySquare, status } = state;
   const grid = useRef<HTMLDivElement>(null);
@@ -75,10 +73,6 @@ export function TerritoryMap({
   function squareFrom(target: EventTarget) {
     const cell = (target as HTMLElement).closest<HTMLElement>("[data-square]");
     return cell ? Number(cell.dataset.square) : null;
-  }
-
-  function handlePointer(event: PointerEvent) {
-    if (event.pointerType === "mouse") onHover(squareFrom(event.target));
   }
 
   function handleKeys(event: KeyboardEvent) {
@@ -120,8 +114,6 @@ export function TerritoryMap({
         }}
         onFocus={(event) => setFocused(squareFrom(event.target) ?? 0)}
         onKeyDown={handleKeys}
-        onPointerOver={handlePointer}
-        onPointerLeave={() => onHover(null)}
       >
         {Array.from({ length: gridSize ** 2 }, (_, square) => {
           const owner = clansById.get(owners[square]);

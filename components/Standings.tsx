@@ -68,10 +68,7 @@ export function ClanCards({ standings, marked, myClan, ended, started, onPick }:
                   style={{ width: `${clan.share}%`, backgroundColor: clan.color }}
                 />
               </span>
-              <span className="type-label mt-1.5 flex justify-between text-fog">
-                <span>{plural(clan.sectors, "SECTOR")}</span>
-                <span>{plural(clan.sectors, "PLAYER")}</span>
-              </span>
+              <span className="type-label mt-1.5 block text-fog">{plural(clan.sectors, "SECTOR")}</span>
             </Tag>
           </li>
         );
@@ -126,10 +123,7 @@ type PickerProps = {
 export function ClanPicker({ clans, standings, picked, onPick }: PickerProps) {
   return (
     <section className="lg:hidden">
-      <div className="mb-1.5 flex items-center justify-between">
-        <h2 className="type-section">Choose clan</h2>
-        <span className="type-label text-fog">Tap to switch</span>
-      </div>
+      <h2 className="type-section mb-1.5">Choose clan</h2>
       <div className="grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-3">
         {clans.map((clan) => {
           const share = standings.find(({ id }) => id === clan.id)?.share ?? 0;
@@ -163,7 +157,6 @@ export function ChampionCard({ winners, className }: { winners: Standing[]; clas
   const details = [
     { label: "Map share", value: formatShare(first.share) },
     { label: "Sectors", value: first.sectors },
-    { label: "Players", value: first.sectors },
   ];
 
   return (
@@ -202,7 +195,7 @@ export function ChampionCard({ winners, className }: { winners: Standing[]; clas
         </p>
       )}
 
-      <dl className="mt-4 grid grid-cols-3 border-t border-line pt-2 max-lg:hidden">
+      <dl className="mt-4 grid grid-cols-2 border-t border-line pt-2 max-lg:hidden">
         {details.map((detail) => (
           <div key={detail.label}>
             <dt className="type-label text-fog">{detail.label}</dt>

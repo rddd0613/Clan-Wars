@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  formatSector,
   formatShare,
   getStandings,
   readableColor,
@@ -21,7 +20,6 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
   const { box, needsTap, prepare, getToken } = useHumanCheck();
   const [clanId, setClanId] = useState<string | null>(null);
   const [chosenSquare, setChosenSquare] = useState<number | null>(null);
-  const [cursor, setCursor] = useState<number | null>(null);
   const [sending, setSending] = useState<"checking" | "claiming" | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [highlightWinner, setHighlightWinner] = useState(true);
@@ -103,19 +101,12 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
             <h2 className="type-title">
               {ended ? "Final territory map" : "Sector control map"}
             </h2>
-            {ended ? (
+            {ended && (
               <span className="type-label border border-locked/80 bg-locked/10 px-2 py-0.5 font-semibold text-locked">Map locked</span>
-            ) : (
-              <span className="type-label border border-line bg-panel px-2 py-0.5 text-fog">
-                Cursor {cursor === null ? "[--, --]" : formatSector(cursor, gridSize)}
-              </span>
             )}
             <span className="type-label ml-auto text-fog">
               {ended ? `${claimedShare} claimed · ${open} unclaimed` : `${open} unclaimed`}
             </span>
-            {!ended && (
-              <span className="type-label border border-line bg-panel px-2 py-0.5 text-fog max-xl:hidden">No login required</span>
-            )}
           </div>
 
           <div className={`flex gap-1 ${ended ? "flex-col-reverse lg:flex-col" : "flex-col"}`}>
@@ -134,10 +125,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
                   <span className="font-semibold text-locked lg:hidden">Locked</span>
                 </>
               ) : (
-                <>
-                  <span className="max-lg:hidden">{claimedShare} contested</span>
-                  <span className="lg:hidden">{open} open</span>
-                </>
+                <span className="lg:hidden">{open} open</span>
               )}
             </div>
           </div>
@@ -150,7 +138,6 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
             highlighted={ended && highlightWinner ? winnerIds : null}
             frameColor={ended ? accent : undefined}
             onSelect={pickSquare}
-            onHover={setCursor}
           />
 
           <StatusPanel
@@ -197,7 +184,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
               <h2 className="type-section">
                 {ended ? "Final leaderboard" : "Choose clan & standings"}
               </h2>
-              <span className="type-label text-fog max-xl:hidden">{ended ? "Ranked by sectors" : `${clans.length} clans`}</span>
+              {ended && <span className="type-label text-fog max-xl:hidden">Ranked by sectors</span>}
             </div>
             <ClanCards
               standings={standings}
@@ -208,21 +195,6 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
               onPick={ended || hasVoted ? undefined : pickClan}
             />
           </section>
-
-          {!ended && (
-            <dl className="mt-auto grid grid-cols-3 gap-2 border-t border-line pt-3">
-              {[
-                ["Players", claimed],
-                ["Claimed", claimed],
-                ["Open", open],
-              ].map(([label, value]) => (
-                <div key={label} className="border border-line bg-card px-2.5 py-2">
-                  <dt className="type-label text-fog">{label}</dt>
-                  <dd className="type-value mt-0.5">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
         </aside>
       </main>
     </div>
