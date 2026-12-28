@@ -50,7 +50,7 @@ Colors and type sizes are defined in `app/globals.css`. Desktop starts at 1024px
 | Style | Font | Desktop | Mobile | Used for |
 | --- | --- | --- | --- | --- |
 | `type-hero` | Hubot Sans 800 | 40px | 28px | Winning clan |
-| `type-title` | Hubot Sans 800 | 24px | 20px | Map title |
+| `type-title` | Hubot Sans 800 | 18px | 18px | Map title |
 | `type-section` | Hubot Sans 800 | 18px | 18px | Logo and section titles |
 | `type-name` | Hubot Sans 800 | 14px | 13px | Clan names and messages |
 | `type-body` | Hubot Sans 500 | 13px | 13px | Sentences |

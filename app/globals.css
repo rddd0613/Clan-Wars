@@ -37,7 +37,7 @@
 @layer base {
   :root {
     --size-hero: 28px;
-    --size-title: 20px;
+    --size-title: 18px;
     --size-section: 18px;
     --size-name: 13px;
     --size-body: 13px;
@@ -49,7 +49,6 @@
   @media (width >= 64rem) {
     :root {
       --size-hero: 40px;
-      --size-title: 24px;
       --size-name: 14px;
     }
   }
