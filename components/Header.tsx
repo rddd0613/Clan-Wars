@@ -74,11 +74,11 @@ export function Header({ state, clockOffset, highlightWinner, onToggleHighlight,
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-panel lg:static lg:grid lg:h-14 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
-      <div className="flex h-10 items-center gap-2 px-3 max-lg:border-b max-lg:border-line lg:h-12 lg:gap-2.5 lg:px-4">
+      <div className="flex h-10 items-center gap-1.5 whitespace-nowrap px-3 max-lg:border-b min-[360px]:gap-2 max-lg:border-line lg:h-12 lg:gap-2.5 lg:px-4">
         <Logo />
         <h1 className="type-section">Clan Wars</h1>
         <span
-          className={`type-label flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 max-lg:ml-auto ${badge.style}`}
+          className={`type-label flex items-center gap-1.5 rounded-[2px] border px-1.5 py-0.5 max-lg:ml-auto min-[360px]:px-2 ${badge.style}`}
         >
           <span className="size-1.5 rounded-full bg-current" />
           {badge.text}
@@ -86,7 +86,7 @@ export function Header({ state, clockOffset, highlightWinner, onToggleHighlight,
         {!ended && (
           <button
             onClick={onOpenResults}
-            className="type-label relative rounded-[2px] border border-line bg-card px-2 py-0.5 text-snow after:absolute after:-inset-x-1 after:-inset-y-2.5 lg:hidden"
+            className="type-label relative rounded-[2px] border border-line bg-card px-1.5 py-0.5 text-snow min-[360px]:px-2 after:absolute after:-inset-x-1 after:-inset-y-2.5 lg:hidden"
           >
             Results
           </button>
