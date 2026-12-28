@@ -23,7 +23,7 @@ const spline = localFont({
 });
 
 const title = "Clan Wars";
-const description = "Six clans, one map, 24 hours. Pick a clan and claim your square.";
+const description = "Pick a clan. Claim a square.";
 
 export const metadata: Metadata = {
   title,
