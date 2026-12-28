@@ -159,7 +159,6 @@
 }
 
 .splash-pixels {
-  shape-rendering: crispEdges;
   animation:
     splash-show 0.35s calc(0.4s + var(--order) * 0.06s) ease-out backwards,
     splash-hide 0.4s calc(1.7s + var(--order) * 0.06s) ease-in forwards;
