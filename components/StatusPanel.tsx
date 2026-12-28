@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import { formatSector, type ArenaState, type Clan, type VoteResult } from "@/lib/competition";
 import { LockIcon, Swatch } from "./Icons";
 
@@ -8,7 +8,8 @@ type Props = {
   state: ArenaState;
   clan: Clan | null;
   square: number | null;
-  sending: boolean;
+  sending: "checking" | "claiming" | null;
+  humanCheck: RefObject<HTMLDivElement | null>;
   notice: Notice | null;
   onConfirm: () => void;
   onCancel: () => void;
@@ -26,6 +27,10 @@ const failures: Partial<Record<Notice, { title: string; text: string }>> = {
   no_device: {
     title: "Cookies are blocked",
     text: "Allow cookies for this site and reload the page. They are used only to count one vote per device.",
+  },
+  not_human: {
+    title: "The human check did not pass",
+    text: "Your vote is still unused. Try again, or turn off any blocker for this site.",
   },
   unavailable: {
     title: "Your claim did not go through",
@@ -69,6 +74,10 @@ function getMessage({ state, clan, square, sending, notice }: Props) {
       title: "Every square is claimed",
       text: "No votes are left. The final results open when the countdown ends.",
     };
+  }
+
+  if (sending === "checking") {
+    return { title: "Checking you are human", text: "This takes a moment." };
   }
 
   if (sending) return { title: "Locking in your claim", text: "Hold on a moment." };
@@ -122,7 +131,7 @@ function Panel({ children }: { children: ReactNode }) {
 }
 
 export function StatusPanel(props: Props) {
-  const { state, clan, square, sending, onConfirm, onCancel } = props;
+  const { state, clan, square, sending, humanCheck, onConfirm, onCancel } = props;
 
   if (state.status === "ended") {
     return (
@@ -147,18 +156,19 @@ export function StatusPanel(props: Props) {
         <p className="type-name">{title}</p>
         <p className="type-body mt-0.5 text-fog">{text}</p>
       </div>
+      <div ref={humanCheck} className="w-full empty:hidden" />
       {canConfirm && (
         <div className="flex gap-2 max-lg:w-full">
           <button
             onClick={onConfirm}
-            disabled={sending}
+            disabled={!!sending}
             className="type-value h-10 bg-snow px-4 text-ink hover:bg-white disabled:opacity-50 max-lg:flex-1"
           >
             {sending ? "Claiming" : "Claim square"}
           </button>
           <button
             onClick={onCancel}
-            disabled={sending}
+            disabled={!!sending}
             className="type-value h-10 border border-line bg-card px-4 text-snow hover:bg-raised disabled:opacity-50"
           >
             Cancel

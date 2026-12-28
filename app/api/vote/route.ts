@@ -1,5 +1,5 @@
 import type { VoteResult } from "@/lib/competition";
-import { claimTerritory, getArenaState, getDevice } from "@/lib/server";
+import { claimTerritory, getArenaState, getDevice, isHuman } from "@/lib/server";
 
 const statusCodes: Record<VoteResult, number> = {
   started: 201,
@@ -9,6 +9,7 @@ const statusCodes: Record<VoteResult, number> = {
   ended: 403,
   invalid: 400,
   no_device: 401,
+  not_human: 403,
   unavailable: 503,
 };
 
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
   try {
     const device = await getDevice();
     if (!device) return reply("no_device");
+    if (!(await isHuman(body.token))) return reply("not_human");
 
     const result = await claimTerritory(device, clan, square);
     return reply(result, await getArenaState(device).catch(() => null));

@@ -38,13 +38,13 @@ export function useCompetition(initial: ArenaState | null) {
   }, [receive]);
 
   const vote = useCallback(
-    async (clan: string, square: number): Promise<VoteResult> => {
+    async (clan: string, square: number, token: string): Promise<VoteResult> => {
       const sentAt = performance.now();
       try {
         const response = await fetch("/api/vote", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ clan, square }),
+          body: JSON.stringify({ clan, square, token }),
           signal: AbortSignal.timeout(GIVE_UP_AFTER),
         });
         const { result, state } = await response.json();

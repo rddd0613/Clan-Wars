@@ -39,3 +39,19 @@ export function claimTerritory(device: string, clan: string, square: number) {
     p_square: square,
   });
 }
+
+export async function isHuman(token: unknown) {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) throw new Error("TURNSTILE_SECRET_KEY is missing");
+
+  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ secret, response: token }),
+    signal: AbortSignal.timeout(8000),
+  });
+  const { success } = await response.json();
+  return success === true;
+}

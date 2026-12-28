@@ -9,6 +9,7 @@ import {
   type ArenaState,
 } from "@/lib/competition";
 import { useCompetition } from "@/lib/useCompetition";
+import { loadHumanCheck, useHumanCheck } from "@/lib/useHumanCheck";
 import { Header } from "./Header";
 import { Logo, TargetIcon } from "./Icons";
 import { ChampionCard, ClanCards, ClanPicker, ClanRows, ShareBar } from "./Standings";
@@ -17,10 +18,11 @@ import { TerritoryMap } from "./TerritoryMap";
 
 export function Arena({ initialState }: { initialState: ArenaState | null }) {
   const { state, clockOffset, vote } = useCompetition(initialState);
+  const { box, getToken } = useHumanCheck();
   const [clanId, setClanId] = useState<string | null>(null);
   const [chosenSquare, setChosenSquare] = useState<number | null>(null);
   const [cursor, setCursor] = useState<number | null>(null);
-  const [sending, setSending] = useState(false);
+  const [sending, setSending] = useState<"checking" | "claiming" | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [highlightWinner, setHighlightWinner] = useState(true);
   const standings = useMemo(() => (state ? getStandings(state) : []), [state]);
@@ -63,6 +65,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
   function pickClan(id: string) {
     setClanId(id);
     setNotice(null);
+    loadHumanCheck();
   }
 
   function pickSquare(next: number) {
@@ -72,11 +75,14 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
 
   async function confirm() {
     if (!clan || square === null || sending) return;
-    setSending(true);
-    const outcome = await vote(clan.id, square);
+    setNotice(null);
+    setSending("checking");
+    const token = await getToken();
+    if (token) setSending("claiming");
+    const outcome = token ? await vote(clan.id, square, token) : "not_human";
     setNotice(outcome);
-    if (outcome !== "unavailable") setChosenSquare(null);
-    setSending(false);
+    if (outcome !== "unavailable" && outcome !== "not_human") setChosenSquare(null);
+    setSending(null);
   }
 
   return (
@@ -152,6 +158,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
             clan={clan}
             square={square}
             sending={sending}
+            humanCheck={box}
             notice={lostSquare && !hasVoted && !notice ? "square_taken" : notice}
             onConfirm={confirm}
             onCancel={() => setChosenSquare(null)}

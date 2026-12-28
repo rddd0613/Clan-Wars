@@ -25,6 +25,7 @@ export type VoteResult =
   | "ended"
   | "invalid"
   | "no_device"
+  | "not_human"
   | "unavailable";
 
 export type Standing = Clan & {

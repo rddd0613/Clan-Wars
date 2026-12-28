@@ -7,9 +7,10 @@
    - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: from the project's API settings. These are public.
    - `SUPABASE_SECRET_KEY`: from the same page. Server only. Never give it a `NEXT_PUBLIC_` name.
    - `DEVICE_COOKIE_SECRET`: a random string of at least 32 characters. Do not change it during a competition, because every device would be able to vote again.
+   - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`: from a free Cloudflare Turnstile widget in Managed mode. Add your site's domain and `localhost` to its hostnames. Votes are refused until both are set.
 3. Run `npm install`, then `npm run dev`, and open http://localhost:3000.
 
-To deploy, import the project into Vercel (or any host that runs Next.js), add the same four variables, and deploy. Use HTTPS: the device cookie is not stored over plain HTTP in production. The public variables are built into the pages, so redeploy after changing them.
+To deploy, import the project into Vercel (or any host that runs Next.js), add the same six variables, and deploy. Use HTTPS: the device cookie is not stored over plain HTTP in production. The public variables are built into the pages, so redeploy after changing them.
 
 ## Database
 
@@ -25,9 +26,10 @@ Everyone can read the competition, clans and territories. Nobody can read partic
 ## How a vote works
 
 1. The first page load sets a random ID in a signed, HttpOnly cookie that lasts 400 days. Page scripts cannot read it, and an edited cookie is rejected.
-2. The browser sends the clan and square to `/api/vote`. The server reads the ID from the cookie and passes its hash to `claim_territory`.
-3. The function locks the competition row, so votes are handled one at a time. It checks the time, the device and the square, then saves the claim.
-4. If this is the first claim, the start and end times are saved in the same transaction.
+2. Cloudflare Turnstile checks that the visitor is human. Most people see nothing. Some are asked to tick a box.
+3. The browser sends the clan, the square and the Turnstile token to `/api/vote`. The server confirms the token with Cloudflare, reads the ID from the cookie and passes its hash to `claim_territory`.
+4. The function locks the competition row, so votes are handled one at a time. It checks the time, the device and the square, then saves the claim.
+5. If this is the first claim, the start and end times are saved in the same transaction.
 
 If two people choose the same square, one gets it. The other is told it was taken and keeps their vote.
 
@@ -66,7 +68,7 @@ Run `npm run typecheck`, `npm run lint` and `npm run build` before each deploy.
 
 ## Limits of voting without login
 
-The one-vote rule applies to a browser, not a person. Someone can vote again by using another browser or device, clearing their cookies, or using private browsing. A script that requests a new cookie each time could also claim many squares quickly. Preventing this fully needs verified accounts. A CAPTCHA or a limit per network would make it harder, but neither is included.
+The one-vote rule applies to a browser, not a person. Someone can vote again by using another browser or device, clearing their cookies, or using private browsing. Turnstile makes automated voting much harder, but it does not stop a person from voting again by hand. Preventing that fully needs verified accounts.
 
 ## Competition rules worth knowing
 
