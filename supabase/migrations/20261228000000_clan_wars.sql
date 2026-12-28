@@ -105,7 +105,8 @@ begin
 
   if game.started_at is null then
     update public.competition
-    set started_at = right_now, ends_at = right_now + interval '24 hours';
+    set started_at = right_now, ends_at = right_now + interval '24 hours'
+    where id = game.id;
     return 'started';
   end if;
 
