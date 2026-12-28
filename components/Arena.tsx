@@ -123,7 +123,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
             <div className="type-label flex justify-between text-fog">
               <span className="max-lg:hidden">{ended ? "Final territory distribution" : "Clan territory share"}</span>
               <span className="lg:hidden">
-                {!ended && "Tap unclaimed square"}
+                {!ended && !hasVoted && "Tap unclaimed square"}
                 {ended && (winners.length > 1 ? "Final map · Winners highlighted" : "Final map · Winner highlighted")}
               </span>
               {ended ? (
