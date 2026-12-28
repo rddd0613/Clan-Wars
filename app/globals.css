@@ -91,13 +91,13 @@
 @utility type-body {
   font-size: var(--size-body);
   line-height: 1.4;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 @utility type-label {
   font-size: var(--size-label);
   line-height: 1.35;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   word-spacing: 0.12em;

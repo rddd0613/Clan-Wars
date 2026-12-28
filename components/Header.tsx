@@ -62,7 +62,7 @@ export function Header({ state, clockOffset, highlightWinner, onToggleHighlight,
         <Logo />
         <h1 className="type-section">Clan Wars</h1>
         <span
-          className={`type-label flex items-center gap-1.5 rounded-[2px] border px-1.5 py-0.5 max-lg:ml-auto min-[360px]:px-2 ${badge.style}`}
+          className={`type-label flex items-center gap-1.5 rounded-[2px] font-semibold border px-1.5 py-0.5 max-lg:ml-auto min-[360px]:px-2 ${badge.style}`}
         >
           <span className="size-1.5 rounded-full bg-current" />
           {badge.text}
@@ -70,7 +70,7 @@ export function Header({ state, clockOffset, highlightWinner, onToggleHighlight,
         {!ended && (
           <button
             onClick={onOpenResults}
-            className="type-label relative rounded-[2px] border border-line bg-card px-1.5 py-0.5 text-snow min-[360px]:px-2 after:absolute after:-inset-x-1 after:-inset-y-2.5 lg:hidden"
+            className="type-label relative rounded-[2px] font-semibold border border-line bg-card px-1.5 py-0.5 text-snow min-[360px]:px-2 after:absolute after:-inset-x-1 after:-inset-y-2.5 lg:hidden"
           >
             Results
           </button>
@@ -94,15 +94,15 @@ export function Header({ state, clockOffset, highlightWinner, onToggleHighlight,
           <button
             aria-pressed={highlightWinner}
             onClick={onToggleHighlight}
-            className={`type-label rounded-[2px] border px-3 py-1 font-medium ${
-              highlightWinner ? "border-line bg-raised text-snow" : "border-line text-fog hover:text-snow"
+            className={`type-label rounded-[2px] border px-3 py-1 ${
+              highlightWinner ? "border-line bg-raised font-semibold text-snow" : "border-line text-fog hover:text-snow"
             }`}
           >
             Highlight winner only
           </button>
         ) : (
-          <div className="type-label flex rounded-[2px] border border-line bg-pit p-px font-medium">
-            <span className="rounded-[1px] bg-snow px-3 py-0.5 text-ink">Live arena</span>
+          <div className="type-label flex rounded-[2px] border border-line bg-pit p-px">
+            <span className="rounded-[1px] bg-snow font-semibold px-3 py-0.5 text-ink">Live arena</span>
             <button
               onClick={onOpenResults}
               className="px-3 py-0.5 text-fog hover:text-snow"

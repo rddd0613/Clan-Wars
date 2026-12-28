@@ -104,7 +104,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
               {ended ? "Final territory map" : "Sector control map"}
             </h2>
             {ended ? (
-              <span className="type-label border border-locked/80 bg-locked/10 px-2 py-0.5 text-locked">Map locked</span>
+              <span className="type-label border border-locked/80 bg-locked/10 px-2 py-0.5 font-semibold text-locked">Map locked</span>
             ) : (
               <span className="type-label border border-line bg-panel px-2 py-0.5 text-fog">
                 Cursor {cursor === null ? "[--, --]" : formatSector(cursor, gridSize)}
@@ -131,7 +131,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
                   <span className="max-lg:hidden" style={{ color: accent }}>
                     {winners.length > 1 ? "Tied" : `${winners[0].name} leads`} at {formatShare(winners[0].share)}
                   </span>
-                  <span className="text-locked lg:hidden">Locked</span>
+                  <span className="font-semibold text-locked lg:hidden">Locked</span>
                 </>
               ) : (
                 <>

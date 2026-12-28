@@ -169,7 +169,7 @@ export function ChampionCard({ winners, className }: { winners: Standing[]; clas
   return (
     <section className={`border-2 bg-card px-3 py-2 lg:p-4 ${className}`} style={{ borderColor: color }}>
       <div className="flex items-center justify-between">
-        <h2 className="type-label" style={{ color: textColor }}>
+        <h2 className="type-label font-semibold" style={{ color: textColor }}>
           {isTie ? "Joint champions" : "Champion clan"}
         </h2>
         <TrophyIcon color={textColor} />
