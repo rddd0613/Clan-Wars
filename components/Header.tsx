@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DAY, formatTime, plural, type ArenaState } from "@/lib/competition";
+import { DAY, formatTime, type ArenaState } from "@/lib/competition";
 import { Logo } from "./Icons";
 
 const badges = {
@@ -49,27 +49,11 @@ export function Header({ state, clockOffset, highlightWinner, onToggleHighlight,
   const claimed = Object.keys(state.owners).length;
   const total = state.gridSize ** 2;
   const badge = badges[state.status];
-  const time = <Countdown state={state} clockOffset={clockOffset} />;
 
   const stats = [
-    {
-      label: ended ? "Total participants" : "Participants",
-      shortLabel: "Players",
-      value: plural(claimed, "VOTE"),
-      shortValue: claimed,
-    },
-    {
-      label: ended ? "Final claimed" : "Claimed sectors",
-      shortLabel: "Claimed",
-      value: `${claimed} / ${total}`,
-      shortValue: `${claimed}/${total}`,
-    },
-    {
-      label: ended ? "Competition timer" : "Time remaining",
-      shortLabel: ended ? "Timer" : "Time left",
-      value: time,
-      shortValue: time,
-    },
+    { label: "Players", value: claimed },
+    { label: "Claimed", value: `${claimed}/${total}` },
+    { label: ended ? "Timer" : "Time left", value: <Countdown state={state} clockOffset={clockOffset} /> },
   ];
 
   return (
@@ -96,17 +80,11 @@ export function Header({ state, clockOffset, highlightWinner, onToggleHighlight,
       <dl className="flex justify-between px-3 py-1 lg:h-full lg:border-l lg:border-line lg:p-0">
         {stats.map((stat) => (
           <div
-            key={stat.shortLabel}
-            className="flex flex-col justify-center last:max-lg:text-right lg:border-r lg:border-line lg:px-4"
+            key={stat.label}
+            className="flex flex-col justify-center last:max-lg:text-right lg:min-w-28 lg:border-r lg:border-line lg:px-4"
           >
-            <dt className="type-label text-fog">
-              <span className="lg:hidden">{stat.shortLabel}</span>
-              <span className="max-lg:hidden">{stat.label}</span>
-            </dt>
-            <dd className="type-value">
-              <span className="lg:hidden">{stat.shortValue}</span>
-              <span className="max-lg:hidden">{stat.value}</span>
-            </dd>
+            <dt className="type-label text-fog">{stat.label}</dt>
+            <dd className="type-value font-normal">{stat.value}</dd>
           </div>
         ))}
       </dl>
