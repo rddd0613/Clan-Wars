@@ -26,7 +26,7 @@ Everyone can read the competition, clans and territories. Nobody can read partic
 ## How a vote works
 
 1. The first page load sets a random ID in a signed, HttpOnly cookie that lasts 400 days. Page scripts cannot read it, and an edited cookie is rejected.
-2. Cloudflare Turnstile checks that the visitor is human. Most people see nothing. Some are asked to tick a box.
+2. Cloudflare Turnstile checks that the visitor is human. The check starts when they pick a clan, so it is usually done before they claim. Most people see nothing. Some are asked to tick a box.
 3. The browser sends the clan, the square and the Turnstile token to `/api/vote`. The server confirms the token with Cloudflare, reads the ID from the cookie and passes its hash to `claim_territory`.
 4. The function locks the competition row, so votes are handled one at a time. It checks the time, the device and the square, then saves the claim.
 5. If this is the first claim, the start and end times are saved in the same transaction.

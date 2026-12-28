@@ -9,7 +9,7 @@ import {
   type ArenaState,
 } from "@/lib/competition";
 import { useCompetition } from "@/lib/useCompetition";
-import { loadHumanCheck, useHumanCheck } from "@/lib/useHumanCheck";
+import { useHumanCheck } from "@/lib/useHumanCheck";
 import { Header } from "./Header";
 import { Logo, TargetIcon } from "./Icons";
 import { ChampionCard, ClanCards, ClanPicker, ClanRows, ShareBar } from "./Standings";
@@ -18,7 +18,7 @@ import { TerritoryMap } from "./TerritoryMap";
 
 export function Arena({ initialState }: { initialState: ArenaState | null }) {
   const { state, clockOffset, vote } = useCompetition(initialState);
-  const { box, getToken } = useHumanCheck();
+  const { box, needsTap, prepare, getToken } = useHumanCheck();
   const [clanId, setClanId] = useState<string | null>(null);
   const [chosenSquare, setChosenSquare] = useState<number | null>(null);
   const [cursor, setCursor] = useState<number | null>(null);
@@ -65,7 +65,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
   function pickClan(id: string) {
     setClanId(id);
     setNotice(null);
-    loadHumanCheck();
+    prepare();
   }
 
   function pickSquare(next: number) {
@@ -159,6 +159,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
             square={square}
             sending={sending}
             humanCheck={box}
+            needsTap={needsTap}
             notice={lostSquare && !hasVoted && !notice ? "square_taken" : notice}
             onConfirm={confirm}
             onCancel={() => setChosenSquare(null)}

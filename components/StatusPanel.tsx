@@ -10,6 +10,7 @@ type Props = {
   square: number | null;
   sending: "checking" | "claiming" | null;
   humanCheck: RefObject<HTMLDivElement | null>;
+  needsTap: boolean;
   notice: Notice | null;
   onConfirm: () => void;
   onCancel: () => void;
@@ -38,7 +39,7 @@ const failures: Partial<Record<Notice, { title: string; text: string }>> = {
   },
 };
 
-function getMessage({ state, clan, square, sending, notice }: Props) {
+function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
   const { gridSize, owners, clans, mySquare, status } = state;
 
   if (notice === "results_locked") {
@@ -77,6 +78,7 @@ function getMessage({ state, clan, square, sending, notice }: Props) {
   }
 
   if (sending === "checking") {
+    if (needsTap) return { title: "One quick check", text: "Tick the box below to lock in your claim." };
     return { title: "Checking you are human", text: "This takes a moment." };
   }
 

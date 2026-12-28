@@ -3,6 +3,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 
 const SIZE = 20;
+const EXTRA_ROWS = 5;
 
 const camps = [
   { color: "#EF4444", x: 6.5, y: 5 },
@@ -32,7 +33,7 @@ function noise(x: number, y: number) {
 function buildWaves() {
   const waves = new Map<string, { color: string; step: number; ground: string; squares: string }>();
 
-  for (let y = 0; y < SIZE; y++) {
+  for (let y = 0; y < SIZE + EXTRA_ROWS; y++) {
     for (let x = 0; x < SIZE; x++) {
       const [nearest] = camps
         .map((camp, index) => ({

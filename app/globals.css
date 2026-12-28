@@ -127,15 +127,27 @@
 
 .splash {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: calc(100vh + 10rem);
+  height: calc(100lvh + 10rem);
   z-index: 50;
   overflow: hidden;
   animation: splash-close 0.01s 2.95s forwards;
 }
 
+.splash + * {
+  animation: splash-show 0.01s 2.25s backwards;
+}
+
+[data-splash="seen"] .splash + * {
+  animation: none;
+}
+
 .splash svg {
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: visible;
 }
 
 .splash-wave {
