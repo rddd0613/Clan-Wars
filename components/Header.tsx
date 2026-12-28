@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { DAY, formatTime, type ArenaState } from "@/lib/competition";
-import { Logo } from "./Icons";
+import { Logo, PixelName } from "./Icons";
 
 const badges = {
   waiting: { text: "Waiting", style: "border-fog/60 text-fog" },
@@ -60,7 +60,9 @@ export function Header({ state, clockOffset, highlightWinner, onToggleHighlight,
     <header className="sticky top-0 z-20 border-b border-line bg-panel lg:static lg:grid lg:h-14 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
       <div className="flex h-10 items-center gap-1.5 whitespace-nowrap px-3 max-lg:border-b min-[360px]:gap-2 max-lg:border-line lg:h-12 lg:gap-2.5 lg:px-4">
         <Logo />
-        <h1 className="type-section">Clan Wars</h1>
+        <h1>
+          <PixelName />
+        </h1>
         <span
           className={`type-label flex items-center gap-1.5 rounded-[2px] font-semibold border px-1.5 py-0.5 max-lg:ml-auto min-[360px]:px-2 ${badge.style}`}
         >

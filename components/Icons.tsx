@@ -1,3 +1,26 @@
+import { CLAN, WARS } from "@/lib/pixelName";
+
+const nameRows = CLAN.map((row, index) => `${row}    ${WARS[index]}`);
+
+const namePath = nameRows
+  .flatMap((row, y) =>
+    [...row.matchAll(/#+/g)].map(({ index, 0: run }) => `M${index} ${y}h${run.length}v1.05h-${run.length}z`),
+  )
+  .join("");
+
+export function PixelName() {
+  return (
+    <svg
+      viewBox={`0 0 ${nameRows[0].length} ${nameRows.length}`}
+      className="h-4 w-auto shrink-0 fill-snow min-[360px]:h-[19.5px] lg:h-[26px]"
+      role="img"
+      aria-label="Clan Wars"
+    >
+      <path d={namePath} />
+    </svg>
+  );
+}
+
 export function Swatch({ color, className = "size-3" }: { color: string; className?: string }) {
   return (
     <span className={`shrink-0 rounded-[2px] ${className}`} style={{ backgroundColor: color }} />
