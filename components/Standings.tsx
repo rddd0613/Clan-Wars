@@ -5,7 +5,7 @@ import {
   type Clan,
   type Standing,
 } from "@/lib/competition";
-import { ClanIcon, Swatch, TrophyIcon } from "./Icons";
+import { Swatch, TrophyIcon } from "./Icons";
 
 export function ShareBar({ standings }: { standings: Standing[] }) {
   return (
@@ -57,7 +57,7 @@ export function ClanCards({ standings, marked, myClan, ended, started, onPick }:
                 >
                   {started ? `#${clan.rank}` : "--"}
                 </span>
-                <ClanIcon clan={clan} />
+                <Swatch color={clan.color} className="size-6" />
                 <span className="type-name">{clan.name}</span>
                 {clan.id === myClan && <YourClan />}
                 <span className="type-value ml-auto">{formatShare(clan.share)}</span>
@@ -178,7 +178,7 @@ export function ChampionCard({ winners, className }: { winners: Standing[]; clas
       <div className="mt-1 flex flex-col gap-2 lg:mt-2 lg:gap-3">
         {winners.map((clan) => (
           <div key={clan.id} className="flex items-center gap-3">
-            <ClanIcon clan={clan} className={isTie ? "size-6 lg:size-9" : "size-9 lg:size-12"} />
+            <Swatch color={clan.color} className={isTie ? "size-6 lg:size-9" : "size-9 lg:size-12"} />
             <div>
               <p className={isTie ? "type-title" : "type-hero"}>
                 {clan.name}

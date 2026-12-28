@@ -1,27 +1,3 @@
-import type { Clan } from "@/lib/competition";
-
-const clanShapes: Record<string, string> = {
-  powr: "M13.5 3 5 13.5h5.5L9.5 21 18.5 10H13z",
-  falcon: "m12 4 7.5 15.5L12 15.5l-7.5 4z",
-  "level-one": "M4.5 4h4.5v16H4.5zM10 9.5h4.5V20H10zM15.5 14H20v6h-4.5z",
-  tu: "M4.5 5h15v5h-5v9.5h-5V10h-5z",
-  lynx: "m12 3 8 9-8 9-8-9z",
-  r8: "M5 5h14v14H5z",
-};
-
-export function ClanIcon({ clan, className = "size-6" }: { clan: Clan; className?: string }) {
-  return (
-    <span
-      className={`grid shrink-0 place-items-center rounded-[2px] ${className}`}
-      style={{ backgroundColor: clan.color }}
-    >
-      <svg viewBox="0 0 24 24" className="size-[62%] fill-ink" aria-hidden>
-        <path d={clanShapes[clan.id]} />
-      </svg>
-    </span>
-  );
-}
-
 export function Swatch({ color, className = "size-3" }: { color: string; className?: string }) {
   return (
     <span className={`shrink-0 rounded-[2px] ${className}`} style={{ backgroundColor: color }} />
