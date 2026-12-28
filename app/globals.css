@@ -158,14 +158,11 @@
   animation: splash-show 0.2s calc(0.05s + var(--step) * 0.07s) backwards;
 }
 
-.splash-letter {
-  fill: var(--color-snow);
-  font-family: var(--font-display);
-  font-size: 2.5px;
-  font-weight: 900;
+.splash-pixels {
+  shape-rendering: crispEdges;
   animation:
-    splash-show 0.55s calc(0.4s + var(--order) * 0.06s) ease-out backwards,
-    splash-hide 0.55s calc(1.7s + var(--order) * 0.06s) ease-in forwards;
+    splash-show 0.35s calc(0.4s + var(--order) * 0.06s) ease-out backwards,
+    splash-hide 0.4s calc(1.7s + var(--order) * 0.06s) ease-in forwards;
 }
 
 [data-splash="seen"] .splash {

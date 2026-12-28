@@ -14,15 +14,40 @@ const camps = [
   { color: "#1D4ED8", x: 13.5, y: 15 },
 ];
 
-const letters = [
-  { letter: "C", x: 6.28, y: 9.9 },
-  { letter: "L", x: 8.2, y: 9.9 },
-  { letter: "A", x: 9.74, y: 9.9 },
-  { letter: "N", x: 11.74, y: 9.9 },
-  { letter: "W", x: 5.98, y: 11.9 },
-  { letter: "A", x: 8.44, y: 11.9 },
-  { letter: "R", x: 10.44, y: 11.9 },
-  { letter: "S", x: 12.3, y: 11.9 },
+const PIXEL = 0.25;
+const FADE_STEPS = 10;
+
+const words = [
+  {
+    x: 5.75,
+    y: 7.5,
+    rows: [
+      " #####   ##         ###    ##   ##",
+      "#######  ##        #####   ###  ##",
+      "##   ##  ##       ##   ##  #### ##",
+      "##       ##       ##   ##  #######",
+      "##       ##       #######  ## ####",
+      "##       ##       #######  ##  ###",
+      "##   ##  ##       ##   ##  ##   ##",
+      "#######  #######  ##   ##  ##   ##",
+      " #####   #######  ##   ##  ##   ##",
+    ],
+  },
+  {
+    x: 5.75,
+    y: 10.25,
+    rows: [
+      "##   ##    ###    ######    ##### ",
+      "##   ##   #####   #######  #######",
+      "##   ##  ##   ##  ##   ##  ##   ##",
+      "##   ##  ##   ##  ##   ##  ###    ",
+      "## # ##  #######  ######    ##### ",
+      "#######  #######  #####        ###",
+      "#######  ##   ##  ## ###   ##   ##",
+      "### ###  ##   ##  ##  ###  #######",
+      "##   ##  ##   ##  ##   ##   ##### ",
+    ],
+  },
 ];
 
 function noise(x: number, y: number) {
@@ -55,7 +80,29 @@ function buildWaves() {
   return [...waves.values()];
 }
 
+function buildName() {
+  const steps = Array.from({ length: FADE_STEPS }, () => ({ letters: "", shadow: "" }));
+
+  for (const { x, y, rows } of words) {
+    for (let row = 0; row <= rows.length; row++) {
+      for (let column = 0; column <= rows[0].length; column++) {
+        const isLetter = rows[row]?.[column] === "#";
+        const isShadow = !isLetter && rows[row - 1]?.[column - 1] === "#";
+        if (!isLetter && !isShadow) continue;
+
+        const left = x + column * PIXEL;
+        const top = y + row * PIXEL;
+        const step = steps[Math.floor(noise(left * 3, top * 5) * FADE_STEPS)];
+        step[isLetter ? "letters" : "shadow"] += `M${left} ${top}h.25v.25h-.25z`;
+      }
+    }
+  }
+
+  return steps;
+}
+
 const waves = buildWaves();
+const name = buildName();
 
 export function Splash() {
   const [open, setOpen] = useState(true);
@@ -84,10 +131,11 @@ export function Splash() {
             <path d={squares} fill={color} className="splash-squares" />
           </g>
         ))}
-        {letters.map(({ letter, x, y }, order) => (
-          <text key={order} x={x} y={y} className="splash-letter" style={{ "--order": order } as CSSProperties}>
-            {letter}
-          </text>
+        {name.map(({ letters, shadow }, order) => (
+          <g key={order} className="splash-pixels" style={{ "--order": order } as CSSProperties}>
+            <path d={shadow} className="fill-ink" />
+            <path d={letters} className="fill-snow" />
+          </g>
         ))}
       </svg>
     </div>
