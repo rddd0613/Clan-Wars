@@ -40,7 +40,7 @@ const failures: Partial<Record<Notice, { title: string; text: string }>> = {
 };
 
 function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
-  const { gridSize, owners, clans, mySquare, status } = state;
+  const { columns, rows, owners, clans, mySquare, status } = state;
 
   if (notice === "results_locked") {
     return {
@@ -51,7 +51,7 @@ function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
 
   if (mySquare !== null) {
     const myClan = clans.find(({ id }) => id === owners[mySquare]);
-    const sector = formatSector(mySquare, gridSize);
+    const sector = formatSector(mySquare, state);
     if (notice === "started") {
       return {
         title: `First blood · ${myClan?.name} holds ${sector}`,
@@ -70,7 +70,7 @@ function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
     };
   }
 
-  if (Object.keys(owners).length === gridSize ** 2) {
+  if (Object.keys(owners).length === columns * rows) {
     return {
       title: "Every square is claimed",
       text: "Results open when time runs out.",
@@ -88,14 +88,14 @@ function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
 
   if (square !== null && clan) {
     return {
-      title: `Claim ${formatSector(square, gridSize)} for ${clan.name}?`,
+      title: `Claim ${formatSector(square, state)} for ${clan.name}?`,
       text: "One vote only. No changes.",
     };
   }
 
   if (square !== null) {
     return {
-      title: `${formatSector(square, gridSize)} marked · Now pick a clan`,
+      title: `${formatSector(square, state)} marked · Now pick a clan`,
       text: "Choose from the six clans.",
     };
   }

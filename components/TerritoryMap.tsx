@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { formatSector, type ArenaState } from "@/lib/competition";
+import { formatPosition, getLayout, type ArenaState } from "@/lib/competition";
 
 type SquareProps = {
   square: number;
@@ -64,9 +64,10 @@ export function TerritoryMap({
   frameColor = "#5b637c",
   onSelect,
 }: Props) {
-  const { gridSize, owners, clans, mySquare, status } = state;
+  const { gridSize, columns, rows, owners, clans, mySquare, status } = state;
   const grid = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(0);
+  const layout = useMemo(() => getLayout(gridSize, columns, rows), [gridSize, columns, rows]);
   const clansById = useMemo(() => new Map(clans.map((clan) => [clan.id, clan])), [clans]);
   const resting = status === "ended" ? "#202534" : "#12151e";
 
@@ -76,17 +77,17 @@ export function TerritoryMap({
   }
 
   function handleKeys(event: KeyboardEvent) {
-    const column = focused % gridSize;
+    const column = focused % columns;
     const next = {
       ArrowLeft: column > 0 ? focused - 1 : focused,
-      ArrowRight: column < gridSize - 1 ? focused + 1 : focused,
-      ArrowUp: focused - gridSize,
-      ArrowDown: focused + gridSize,
+      ArrowRight: column < columns - 1 ? focused + 1 : focused,
+      ArrowUp: focused - columns,
+      ArrowDown: focused + columns,
     }[event.key];
     if (next === undefined) return;
 
     event.preventDefault();
-    grid.current?.querySelector<HTMLElement>(`[data-square="${next}"]`)?.focus();
+    grid.current?.querySelector<HTMLElement>(`[data-square="${layout[next]}"]`)?.focus();
   }
 
   const corner = "pointer-events-none absolute size-3 max-lg:hidden";
@@ -101,35 +102,41 @@ export function TerritoryMap({
       <div
         ref={grid}
         role="group"
-        aria-label={`Territory map, ${gridSize} by ${gridSize} squares. Use the arrow keys to move.`}
-        className={`mx-auto grid aspect-square touch-manipulation gap-px border border-raised bg-raised lg:w-[min(100%,max(440px,calc(100dvh-364px)))] 2xl:w-[min(100%,calc(100dvh-310px))] ${
+        aria-label={`Territory map, ${columns} by ${rows} squares. Use the arrow keys to move.`}
+        className={`mx-auto grid touch-manipulation gap-px border border-raised bg-raised lg:w-[min(100%,calc(max(440px,100dvh-364px)*var(--ratio)))] ${
           status === "ended"
-            ? "w-[min(100%,max(300px,calc(100svh-400px)))]"
-            : "w-[min(100%,max(312px,calc(100svh-318px)))]"
+            ? "w-[min(100%,max(300px,calc((100svh-400px)*var(--ratio))))]"
+            : "w-[min(100%,max(330px,calc((100svh-318px)*var(--ratio))))]"
         }`}
-        style={{ gridTemplateColumns: `repeat(${gridSize}, minmax(0, 1fr))` }}
+        style={
+          {
+            "--ratio": columns / rows,
+            aspectRatio: `${columns} / ${rows}`,
+            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+          } as React.CSSProperties
+        }
         onClick={(event) => {
           const square = squareFrom(event.target);
           if (square !== null && canClaim && !owners[square]) onSelect(square);
         }}
-        onFocus={(event) => setFocused(squareFrom(event.target) ?? 0)}
+        onFocus={(event) => setFocused(layout.indexOf(squareFrom(event.target) ?? 0))}
         onKeyDown={handleKeys}
       >
-        {Array.from({ length: gridSize ** 2 }, (_, square) => {
+        {layout.map((square, position) => {
           const owner = clansById.get(owners[square]);
           const isMine = square === mySquare;
           return (
             <Square
               key={square}
               square={square}
-              label={`Sector ${formatSector(square, gridSize)}, ${owner?.name ?? "unclaimed"}${isMine ? ", your square" : ""}`}
+              label={`Sector ${formatPosition(position, columns)}, ${owner?.name ?? "unclaimed"}${isMine ? ", your square" : ""}`}
               color={owner?.color}
               outline={isMine ? "#ffffff" : square === selected ? selectedColor : undefined}
               raised={square === selected}
               dimmed={!!owner && !!highlighted && !highlighted.includes(owner.id)}
               resting={resting}
               available={canClaim && !owner}
-              focusable={square === focused}
+              focusable={position === focused}
             />
           );
         })}

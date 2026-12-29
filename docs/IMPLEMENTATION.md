@@ -2,7 +2,7 @@
 
 ## Setup
 
-1. Create a Supabase project. Open the SQL Editor and run `supabase/migrations/20261228000000_clan_wars.sql` once.
+1. Create a Supabase project. Open the SQL Editor and run the files in `supabase/migrations` once, in order.
 2. Copy `.env.example` to `.env.local` and fill it in:
    - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: from the project's API settings. These are public.
    - `SUPABASE_SECRET_KEY`: from the same page. Server only. Never give it a `NEXT_PUBLIC_` name.
@@ -72,7 +72,7 @@ The one-vote rule applies to a browser, not a person. Someone can vote again by 
 
 ## Competition rules worth knowing
 
-- The map has 400 squares, so at most 400 devices can vote. If it fills early, the countdown continues and the results open when it ends.
+- The map has 900 squares (30 by 30), so at most 900 devices can vote. Squares 0 to 399 are the original 20 by 20 block in the middle, and squares 400 to 899 surround it. If it fills early, the countdown continues and the results open when it ends.
 - Votes, claimed squares and players are always the same number, because each vote claims one square.
 - Clans tied for first place are joint champions.
 

@@ -41,14 +41,15 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
     );
   }
 
-  const { clans, gridSize, owners, mySquare, status } = state;
+  const { clans, columns, rows, owners, mySquare, status } = state;
   const ended = status === "ended";
   const started = status !== "waiting";
   const hasVoted = mySquare !== null;
   const canVote = !ended && !hasVoted && !sending;
   const claimed = Object.keys(owners).length;
-  const open = gridSize ** 2 - claimed;
-  const claimedShare = formatShare((claimed / gridSize ** 2) * 100);
+  const total = columns * rows;
+  const open = total - claimed;
+  const claimedShare = formatShare((claimed / total) * 100);
 
   const lostSquare = chosenSquare !== null && !!owners[chosenSquare];
   const square = lostSquare || hasVoted ? null : chosenSquare;

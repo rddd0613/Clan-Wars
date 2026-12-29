@@ -12,6 +12,8 @@ export type ArenaState = {
   startedAt: number | null;
   endsAt: number | null;
   gridSize: number;
+  columns: number;
+  rows: number;
   clans: Clan[];
   owners: Record<string, string>;
   mySquare: number | null;
@@ -36,7 +38,20 @@ export type Standing = Clan & {
 
 export const DAY = 24 * 60 * 60 * 1000;
 
-export function getStandings({ clans, owners, gridSize }: ArenaState): Standing[] {
+export function getLayout(gridSize: number, columns: number, rows: number) {
+  const left = Math.floor((columns - gridSize) / 2);
+  const top = Math.floor((rows - gridSize) / 2);
+  let nextSquare = gridSize ** 2;
+
+  return Array.from({ length: columns * rows }, (_, position) => {
+    const column = (position % columns) - left;
+    const row = Math.floor(position / columns) - top;
+    const isOriginal = column >= 0 && column < gridSize && row >= 0 && row < gridSize;
+    return isOriginal ? row * gridSize + column : nextSquare++;
+  });
+}
+
+export function getStandings({ clans, owners, columns, rows }: ArenaState): Standing[] {
   const counts: Record<string, number> = {};
   for (const clanId of Object.values(owners)) {
     counts[clanId] = (counts[clanId] ?? 0) + 1;
@@ -45,7 +60,7 @@ export function getStandings({ clans, owners, gridSize }: ArenaState): Standing[
   const sorted = clans
     .map((clan) => {
       const sectors = counts[clan.id] ?? 0;
-      return { ...clan, sectors, share: (sectors / gridSize ** 2) * 100 };
+      return { ...clan, sectors, share: (sectors / (columns * rows)) * 100 };
     })
     .sort((a, b) => b.sectors - a.sectors);
 
@@ -77,9 +92,13 @@ export function formatTime(milliseconds: number) {
     .join(":");
 }
 
-export function formatSector(square: number, gridSize: number) {
-  const column = String((square % gridSize) + 1).padStart(2, "0");
-  const row = String(Math.floor(square / gridSize) + 1).padStart(2, "0");
+export function formatSector(square: number, { gridSize, columns, rows }: ArenaState) {
+  return formatPosition(getLayout(gridSize, columns, rows).indexOf(square), columns);
+}
+
+export function formatPosition(position: number, columns: number) {
+  const column = String((position % columns) + 1).padStart(2, "0");
+  const row = String(Math.floor(position / columns) + 1).padStart(2, "0");
   return `[${column},\u00a0${row}]`;
 }
 
