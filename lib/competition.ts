@@ -57,6 +57,10 @@ export function getLayout(side: number) {
   return map.flat();
 }
 
+export function hasResult({ status, owners, side }: ArenaState) {
+  return status === "ended" || Object.keys(owners).length === side ** 2;
+}
+
 export function getStandings({ clans, owners, side }: ArenaState): Standing[] {
   const counts: Record<string, number> = {};
   for (const clanId of Object.values(owners)) {

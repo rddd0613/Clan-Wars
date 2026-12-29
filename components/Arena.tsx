@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   formatShare,
   getStandings,
+  hasResult,
   readableColor,
   type ArenaState,
 } from "@/lib/competition";
@@ -42,7 +43,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
   }
 
   const { clans, side, owners, mySquare, status } = state;
-  const ended = status === "ended";
+  const ended = hasResult(state);
   const started = status !== "waiting";
   const hasVoted = mySquare !== null;
   const canVote = !ended && !hasVoted && !sending;

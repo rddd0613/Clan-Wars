@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { formatPosition, getLayout, type ArenaState } from "@/lib/competition";
+import { formatPosition, hasResult, getLayout, type ArenaState } from "@/lib/competition";
 
 type SquareProps = {
   square: number;
@@ -64,12 +64,13 @@ export function TerritoryMap({
   frameColor = "#5b637c",
   onSelect,
 }: Props) {
-  const { side, owners, clans, mySquare, status } = state;
+  const { side, owners, clans, mySquare } = state;
+  const ended = hasResult(state);
   const grid = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(0);
   const layout = useMemo(() => getLayout(side), [side]);
   const clansById = useMemo(() => new Map(clans.map((clan) => [clan.id, clan])), [clans]);
-  const resting = status === "ended" ? "#202534" : "#12151e";
+  const resting = ended ? "#202534" : "#12151e";
 
   function squareFrom(target: EventTarget) {
     const cell = (target as HTMLElement).closest<HTMLElement>("[data-square]");
@@ -104,7 +105,7 @@ export function TerritoryMap({
         role="group"
         aria-label={`Territory map, ${side} by ${side} squares. Use the arrow keys to move.`}
         className={`mx-auto grid aspect-square touch-manipulation gap-px border border-raised bg-raised max-[576px]:w-full max-[576px]:border-0 lg:w-[min(100%,max(440px,100dvh-364px))] ${
-          status === "ended"
+          ended
             ? "w-[min(100%,max(300px,100svh-400px))]"
             : "w-[min(100%,max(330px,100svh-318px))]"
         }`}

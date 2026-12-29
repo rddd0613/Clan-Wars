@@ -1,5 +1,5 @@
 import type { ReactNode, RefObject } from "react";
-import { formatSector, type ArenaState, type Clan, type VoteResult } from "@/lib/competition";
+import { formatSector, hasResult, type ArenaState, type Clan, type VoteResult } from "@/lib/competition";
 import { LockIcon, Swatch } from "./Icons";
 
 export type Notice = VoteResult | "results_locked";
@@ -40,7 +40,7 @@ const failures: Partial<Record<Notice, { title: string; text: string }>> = {
 };
 
 function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
-  const { side, owners, clans, mySquare, status } = state;
+  const { owners, clans, mySquare, status } = state;
 
   if (notice === "results_locked") {
     return {
@@ -67,13 +67,6 @@ function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
     return {
       title: `You already voted · ${myClan?.name}`,
       text: `Your square is ${sector}.`,
-    };
-  }
-
-  if (Object.keys(owners).length === side ** 2) {
-    return {
-      title: "Every square is claimed",
-      text: "Results open when time runs out.",
     };
   }
 
@@ -132,7 +125,7 @@ function Panel({ children }: { children: ReactNode }) {
 export function StatusPanel(props: Props) {
   const { state, clan, square, sending, humanCheck, onConfirm, onCancel } = props;
 
-  if (state.status === "ended") {
+  if (hasResult(state)) {
     return (
       <Panel>
         <LockIcon />

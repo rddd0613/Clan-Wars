@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DAY, formatTime, type ArenaState } from "@/lib/competition";
+import { DAY, formatTime, hasResult, type ArenaState } from "@/lib/competition";
 import { Logo, PixelName } from "./Icons";
 
 const badges = {
@@ -45,15 +45,15 @@ type Props = {
 };
 
 export function Header({ state, clockOffset, highlightWinner, onToggleHighlight, onOpenResults }: Props) {
-  const ended = state.status === "ended";
+  const ended = hasResult(state);
   const claimed = Object.keys(state.owners).length;
   const total = state.side ** 2;
-  const badge = badges[state.status];
+  const badge = badges[ended ? "ended" : state.status];
 
   const stats = [
     { label: "Players", value: claimed },
     { label: "Claimed", value: `${claimed}/${total}` },
-    { label: ended ? "Timer" : "Time left", value: <Countdown state={state} clockOffset={clockOffset} /> },
+    { label: state.status === "ended" ? "Timer" : "Time left", value: <Countdown state={state} clockOffset={clockOffset} /> },
   ];
 
   return (
