@@ -11,9 +11,7 @@ export type ArenaState = {
   status: Status;
   startedAt: number | null;
   endsAt: number | null;
-  gridSize: number;
-  columns: number;
-  rows: number;
+  mapSize: number;
   clans: Clan[];
   owners: Record<string, string>;
   mySquare: number | null;
@@ -38,20 +36,27 @@ export type Standing = Clan & {
 
 export const DAY = 24 * 60 * 60 * 1000;
 
-export function getLayout(gridSize: number, columns: number, rows: number) {
-  const left = Math.floor((columns - gridSize) / 2);
-  const top = Math.floor((rows - gridSize) / 2);
-  let nextSquare = gridSize ** 2;
+const mapGrowth = [
+  { size: 20, left: 0, top: 0 },
+  { size: 30, left: 5, top: 5 },
+  { size: 40, left: 5, top: 0 },
+];
 
-  return Array.from({ length: columns * rows }, (_, position) => {
-    const column = (position % columns) - left;
-    const row = Math.floor(position / columns) - top;
-    const isOriginal = column >= 0 && column < gridSize && row >= 0 && row < gridSize;
-    return isOriginal ? row * gridSize + column : nextSquare++;
-  });
+export function getLayout(mapSize: number) {
+  let map: number[][] = [];
+
+  for (const { size, left, top } of mapGrowth.filter((step) => step.size <= mapSize)) {
+    const previous = map;
+    let nextSquare = previous.length ** 2;
+    map = Array.from({ length: size }, (_, row) =>
+      Array.from({ length: size }, (_, column) => previous[row - top]?.[column - left] ?? nextSquare++),
+    );
+  }
+
+  return map.flat();
 }
 
-export function getStandings({ clans, owners, columns, rows }: ArenaState): Standing[] {
+export function getStandings({ clans, owners, mapSize }: ArenaState): Standing[] {
   const counts: Record<string, number> = {};
   for (const clanId of Object.values(owners)) {
     counts[clanId] = (counts[clanId] ?? 0) + 1;
@@ -60,7 +65,7 @@ export function getStandings({ clans, owners, columns, rows }: ArenaState): Stan
   const sorted = clans
     .map((clan) => {
       const sectors = counts[clan.id] ?? 0;
-      return { ...clan, sectors, share: (sectors / (columns * rows)) * 100 };
+      return { ...clan, sectors, share: (sectors / mapSize ** 2) * 100 };
     })
     .sort((a, b) => b.sectors - a.sectors);
 
@@ -92,8 +97,8 @@ export function formatTime(milliseconds: number) {
     .join(":");
 }
 
-export function formatSector(square: number, { gridSize, columns, rows }: ArenaState) {
-  return formatPosition(getLayout(gridSize, columns, rows).indexOf(square), columns);
+export function formatSector(square: number, { mapSize }: ArenaState) {
+  return formatPosition(getLayout(mapSize).indexOf(square), mapSize);
 }
 
 export function formatPosition(position: number, columns: number) {

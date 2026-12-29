@@ -72,7 +72,7 @@ The one-vote rule applies to a browser, not a person. Someone can vote again by 
 
 ## Competition rules worth knowing
 
-- The map has 900 squares (30 by 30), so at most 900 devices can vote. Squares 0 to 399 are the original 20 by 20 block in the middle, and squares 400 to 899 surround it. If it fills early, the countdown continues and the results open when it ends.
+- The map has 1,600 squares (40 by 40), so at most 1,600 devices can vote. It grew twice while voting was open. `getLayout` keeps every earlier square in place and puts the new ones around them. `arena_state` still returns `columns` and `rows` as 30 so pages opened before the last change keep working. If it fills early, the countdown continues and the results open when it ends.
 - Votes, claimed squares and players are always the same number, because each vote claims one square.
 - Clans tied for first place are joint champions.
 
