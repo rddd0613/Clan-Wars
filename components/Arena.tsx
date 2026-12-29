@@ -23,7 +23,6 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
   const [chosenSquare, setChosenSquare] = useState<number | null>(null);
   const [sending, setSending] = useState<"checking" | "claiming" | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [highlightWinner, setHighlightWinner] = useState(false);
   const standings = useMemo(() => (state ? getStandings(state) : []), [state]);
 
   useEffect(() => {
@@ -90,8 +89,6 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
       <Header
         state={state}
         clockOffset={clockOffset}
-        highlightWinner={highlightWinner}
-        onToggleHighlight={() => setHighlightWinner(!highlightWinner)}
         onOpenResults={() => setNotice("results_locked")}
       />
 
@@ -137,7 +134,6 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
             selected={square}
             selectedColor={clan?.color ?? "#ffffff"}
             canClaim={canVote}
-            highlighted={ended && highlightWinner ? winnerIds : null}
             frameColor={ended ? accent : undefined}
             onSelect={pickSquare}
           />

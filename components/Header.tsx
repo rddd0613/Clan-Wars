@@ -39,12 +39,10 @@ function Countdown({ state, clockOffset }: { state: ArenaState; clockOffset: num
 type Props = {
   state: ArenaState;
   clockOffset: number | null;
-  highlightWinner: boolean;
-  onToggleHighlight: () => void;
   onOpenResults: () => void;
 };
 
-export function Header({ state, clockOffset, highlightWinner, onToggleHighlight, onOpenResults }: Props) {
+export function Header({ state, clockOffset, onOpenResults }: Props) {
   const ended = hasResult(state);
   const claimed = Object.keys(state.owners).length;
   const total = state.side ** 2;
@@ -92,17 +90,7 @@ export function Header({ state, clockOffset, highlightWinner, onToggleHighlight,
       </dl>
 
       <div className="hidden justify-self-end px-4 lg:block">
-        {ended ? (
-          <button
-            aria-pressed={highlightWinner}
-            onClick={onToggleHighlight}
-            className={`type-label rounded-[2px] border px-3 py-1 ${
-              highlightWinner ? "border-line bg-raised font-semibold text-snow" : "border-line text-fog hover:text-snow"
-            }`}
-          >
-            Highlight winner only
-          </button>
-        ) : (
+        {!ended && (
           <div className="type-label flex rounded-[2px] border border-line bg-pit p-px">
             <span className="rounded-[1px] bg-snow font-semibold px-3 py-0.5 text-ink">Live arena</span>
             <button

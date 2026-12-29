@@ -9,7 +9,6 @@ type SquareProps = {
   color?: string;
   outline?: string;
   raised: boolean;
-  dimmed: boolean;
   resting: string;
   available: boolean;
   focusable: boolean;
@@ -21,7 +20,6 @@ const Square = memo(function Square({
   color,
   outline,
   raised,
-  dimmed,
   resting,
   available,
   focusable,
@@ -36,7 +34,7 @@ const Square = memo(function Square({
         available ? "hover:!bg-raised" : "!cursor-default"
       }`}
       style={{
-        backgroundColor: color && dimmed ? `color-mix(in srgb, ${color} 30%, ${resting})` : color ?? resting,
+        backgroundColor: color ?? resting,
         boxShadow: outline && `inset 0 0 0 2px ${outline}`,
         zIndex: outline ? 1 : undefined,
         scale: raised ? 1.35 : undefined,
@@ -50,7 +48,6 @@ type Props = {
   selected: number | null;
   selectedColor: string;
   canClaim: boolean;
-  highlighted: string[] | null;
   frameColor?: string;
   onSelect: (square: number) => void;
 };
@@ -60,7 +57,6 @@ export function TerritoryMap({
   selected,
   selectedColor,
   canClaim,
-  highlighted,
   frameColor = "#5b637c",
   onSelect,
 }: Props) {
@@ -128,7 +124,6 @@ export function TerritoryMap({
               color={owner?.color}
               outline={isMine ? "#ffffff" : square === selected ? selectedColor : undefined}
               raised={square === selected}
-              dimmed={!!owner && !!highlighted && !highlighted.includes(owner.id)}
               resting={resting}
               available={canClaim && !owner}
               focusable={position === focused}
