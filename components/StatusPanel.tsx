@@ -40,7 +40,7 @@ const failures: Partial<Record<Notice, { title: string; text: string }>> = {
 };
 
 function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
-  const { mapSize, owners, clans, mySquare, status } = state;
+  const { side, owners, clans, mySquare, status } = state;
 
   if (notice === "results_locked") {
     return {
@@ -70,7 +70,7 @@ function getMessage({ state, clan, square, sending, needsTap, notice }: Props) {
     };
   }
 
-  if (Object.keys(owners).length === mapSize ** 2) {
+  if (Object.keys(owners).length === side ** 2) {
     return {
       title: "Every square is claimed",
       text: "Results open when time runs out.",

@@ -64,10 +64,10 @@ export function TerritoryMap({
   frameColor = "#5b637c",
   onSelect,
 }: Props) {
-  const { mapSize, owners, clans, mySquare, status } = state;
+  const { side, owners, clans, mySquare, status } = state;
   const grid = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(0);
-  const layout = useMemo(() => getLayout(mapSize), [mapSize]);
+  const layout = useMemo(() => getLayout(side), [side]);
   const clansById = useMemo(() => new Map(clans.map((clan) => [clan.id, clan])), [clans]);
   const resting = status === "ended" ? "#202534" : "#12151e";
 
@@ -77,12 +77,12 @@ export function TerritoryMap({
   }
 
   function handleKeys(event: KeyboardEvent) {
-    const column = focused % mapSize;
+    const column = focused % side;
     const next = {
       ArrowLeft: column > 0 ? focused - 1 : focused,
-      ArrowRight: column < mapSize - 1 ? focused + 1 : focused,
-      ArrowUp: focused - mapSize,
-      ArrowDown: focused + mapSize,
+      ArrowRight: column < side - 1 ? focused + 1 : focused,
+      ArrowUp: focused - side,
+      ArrowDown: focused + side,
     }[event.key];
     if (next === undefined) return;
 
@@ -102,13 +102,13 @@ export function TerritoryMap({
       <div
         ref={grid}
         role="group"
-        aria-label={`Territory map, ${mapSize} by ${mapSize} squares. Use the arrow keys to move.`}
+        aria-label={`Territory map, ${side} by ${side} squares. Use the arrow keys to move.`}
         className={`mx-auto grid aspect-square touch-manipulation gap-px border border-raised bg-raised max-[576px]:w-full max-[576px]:border-0 lg:w-[min(100%,max(440px,100dvh-364px))] ${
           status === "ended"
             ? "w-[min(100%,max(300px,100svh-400px))]"
             : "w-[min(100%,max(330px,100svh-318px))]"
         }`}
-        style={{ gridTemplateColumns: `repeat(${mapSize}, minmax(0, 1fr))` }}
+        style={{ gridTemplateColumns: `repeat(${side}, minmax(0, 1fr))` }}
         onClick={(event) => {
           const square = squareFrom(event.target);
           if (square !== null && canClaim && !owners[square]) onSelect(square);
@@ -123,7 +123,7 @@ export function TerritoryMap({
             <Square
               key={square}
               square={square}
-              label={`Sector ${formatPosition(position, mapSize)}, ${owner?.name ?? "unclaimed"}${isMine ? ", your square" : ""}`}
+              label={`Sector ${formatPosition(position, side)}, ${owner?.name ?? "unclaimed"}${isMine ? ", your square" : ""}`}
               color={owner?.color}
               outline={isMine ? "#ffffff" : square === selected ? selectedColor : undefined}
               raised={square === selected}

@@ -47,7 +47,7 @@ type Props = {
 export function Header({ state, clockOffset, highlightWinner, onToggleHighlight, onOpenResults }: Props) {
   const ended = state.status === "ended";
   const claimed = Object.keys(state.owners).length;
-  const total = state.mapSize ** 2;
+  const total = state.side ** 2;
   const badge = badges[state.status];
 
   const stats = [

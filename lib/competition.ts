@@ -11,7 +11,7 @@ export type ArenaState = {
   status: Status;
   startedAt: number | null;
   endsAt: number | null;
-  mapSize: number;
+  side: number;
   clans: Clan[];
   owners: Record<string, string>;
   mySquare: number | null;
@@ -40,12 +40,13 @@ const mapGrowth = [
   { size: 20, left: 0, top: 0 },
   { size: 30, left: 5, top: 5 },
   { size: 40, left: 5, top: 0 },
+  { size: 50, left: 5, top: 0 },
 ];
 
-export function getLayout(mapSize: number) {
+export function getLayout(side: number) {
   let map: number[][] = [];
 
-  for (const { size, left, top } of mapGrowth.filter((step) => step.size <= mapSize)) {
+  for (const { size, left, top } of mapGrowth.filter((step) => step.size <= side)) {
     const previous = map;
     let nextSquare = previous.length ** 2;
     map = Array.from({ length: size }, (_, row) =>
@@ -56,7 +57,7 @@ export function getLayout(mapSize: number) {
   return map.flat();
 }
 
-export function getStandings({ clans, owners, mapSize }: ArenaState): Standing[] {
+export function getStandings({ clans, owners, side }: ArenaState): Standing[] {
   const counts: Record<string, number> = {};
   for (const clanId of Object.values(owners)) {
     counts[clanId] = (counts[clanId] ?? 0) + 1;
@@ -65,7 +66,7 @@ export function getStandings({ clans, owners, mapSize }: ArenaState): Standing[]
   const sorted = clans
     .map((clan) => {
       const sectors = counts[clan.id] ?? 0;
-      return { ...clan, sectors, share: (sectors / mapSize ** 2) * 100 };
+      return { ...clan, sectors, share: (sectors / side ** 2) * 100 };
     })
     .sort((a, b) => b.sectors - a.sectors);
 
@@ -97,8 +98,8 @@ export function formatTime(milliseconds: number) {
     .join(":");
 }
 
-export function formatSector(square: number, { mapSize }: ArenaState) {
-  return formatPosition(getLayout(mapSize).indexOf(square), mapSize);
+export function formatSector(square: number, { side }: ArenaState) {
+  return formatPosition(getLayout(side).indexOf(square), side);
 }
 
 export function formatPosition(position: number, columns: number) {
