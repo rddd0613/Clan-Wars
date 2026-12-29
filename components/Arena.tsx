@@ -23,7 +23,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
   const [chosenSquare, setChosenSquare] = useState<number | null>(null);
   const [sending, setSending] = useState<"checking" | "claiming" | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [highlightWinner, setHighlightWinner] = useState(true);
+  const [highlightWinner, setHighlightWinner] = useState(false);
   const standings = useMemo(() => (state ? getStandings(state) : []), [state]);
 
   useEffect(() => {
@@ -117,7 +117,7 @@ export function Arena({ initialState }: { initialState: ArenaState | null }) {
               <span className="max-lg:hidden">{ended ? "Final territory distribution" : "Clan territory share"}</span>
               <span className="lg:hidden">
                 {!ended && !hasVoted && "Tap unclaimed square"}
-                {ended && (winners.length > 1 ? "Final map · Winners highlighted" : "Final map · Winner highlighted")}
+                {ended && "Final map"}
               </span>
               {ended ? (
                 <>
